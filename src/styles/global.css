@@ -56,6 +56,7 @@ img { max-width: 100%; height: auto; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .brand {
+  display: inline-flex; align-items: center; gap: 12px;
   font-family: var(--head); font-weight: 600; font-size: clamp(22px, 4.6vw, 30px);
   line-height: 1.1; letter-spacing: -.005em; text-decoration: none; color: var(--text); white-space: nowrap;
 }
@@ -472,3 +473,88 @@ img { max-width: 100%; height: auto; }
 .cite-pop a { color: var(--red); }
 .cite-pop .note { display: block; font-style: italic; color: var(--muted); margin-top: 4px; }
 .cite-pop .cite-all { display: block; margin-top: 10px; background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--serif); font-size: 14px; text-decoration: underline; cursor: pointer; }
+
+/* ================= House style: the mark and the red rule ================= */
+.brand .mark { flex: none; }
+.foot-inner .brand { gap: 10px; }
+.lead-text::before, .page-head::before, .legacy .exhibit-head::before {
+  content: ''; display: block; width: 36px; height: 3px; background: var(--red); margin: 0 auto 18px;
+}
+.legacy .exhibit-head::before { margin-bottom: 4px; }
+.card .topic-link::before, .story > div::before {
+  content: ''; display: block; width: 28px; height: 3px; background: var(--red); margin-bottom: 10px;
+}
+.card .topic-link { display: block; }
+.legacy .specs dd a { color: var(--red); }
+@media (max-width: 620px) { .site-header .brand { gap: 7px; font-size: 17px; } .site-header .brand .mark { width: 24px; height: 24px; } .tools { gap: 10px; } .tools .subscribe { padding: 7px 10px; } }
+
+/* ================= On the workbench: a text index, not an image grid ================= */
+.wb-intro { margin: -12px 0 22px; color: var(--muted); font-style: italic; font-size: 16.5px; }
+.workbench { list-style: none; margin: 0; padding: 0; counter-reset: wb; }
+.workbench li { counter-increment: wb; border-top: 1px solid var(--line); }
+.workbench li:last-child { border-bottom: 1px solid var(--line); }
+.workbench a {
+  display: grid; grid-template-columns: 54px 210px minmax(0, 1fr); column-gap: 24px; row-gap: 4px;
+  padding: 20px 0; text-decoration: none; align-items: baseline;
+}
+.workbench a::before {
+  content: counter(wb, decimal-leading-zero); grid-row: 1 / span 2;
+  font-family: var(--head); font-size: 30px; line-height: 1; color: #C9B9A8;
+}
+.workbench .wb-topic { grid-row: 1 / span 2; color: var(--red); font-style: italic; font-size: 15.5px; }
+.workbench .wb-q { font-family: var(--head); font-weight: 600; font-size: 22px; line-height: 1.25; }
+.workbench .wb-dek { grid-column: 3; color: #4A423B; font-size: 16px; line-height: 1.5; }
+.workbench a:hover .wb-q { color: var(--red); }
+.workbench a:hover::before { color: var(--red); }
+.after-article.narrow-list { max-width: 900px; }
+@media (max-width: 760px) {
+  .workbench a { grid-template-columns: 40px minmax(0, 1fr); }
+  .workbench a::before { font-size: 24px; grid-row: 1 / span 3; }
+  .workbench .wb-topic { grid-row: auto; grid-column: 2; }
+  .workbench .wb-q, .workbench .wb-dek { grid-column: 2; }
+  .workbench .wb-q { font-size: 19px; }
+}
+
+/* ================= Coming next layout options ================= */
+.cn-compact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.cn-compact a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; align-items: start; }
+.cn-compact .cover { aspect-ratio: 1; }
+.cn-compact h3 { font-family: var(--head); font-weight: 600; font-size: 19px; line-height: 1.25; margin: 2px 0 4px; }
+.cn-compact p { margin: 0; font-size: 15px; line-height: 1.45; color: #4A423B; }
+.cn-compact a:hover h3 { color: var(--red); }
+
+.cn-feature { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 44px; }
+.cn-feature .big { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
+.cn-feature .big .cover { aspect-ratio: 16 / 10; margin-bottom: 8px; }
+.cn-feature .big h3 { font-family: var(--head); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; }
+.cn-feature .big p { margin: 0; font-size: 17px; color: #4A423B; }
+.cn-feature .side { display: flex; flex-direction: column; }
+.cn-feature .side a { padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.cn-feature .side a:first-child { border-top: 0; padding-top: 0; }
+.cn-feature .side h3 { font-family: var(--head); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 4px 0 0; }
+.cn-feature a:hover h3 { color: var(--red); }
+
+.cn-shelf { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+.cn-shelf a { flex: 0 0 230px; scroll-snap-align: start; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+.cn-shelf .cover { aspect-ratio: 3 / 4; margin-bottom: 6px; }
+.cn-shelf h3 { font-family: var(--head); font-weight: 600; font-size: 19px; line-height: 1.25; margin: 0; }
+.cn-shelf a:hover h3 { color: var(--red); }
+.cn-shelf-wrap .meta { margin: 6px 0 0; font-style: italic; }
+
+.cn-label { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.cn-label a { position: relative; display: block; text-decoration: none; }
+.cn-label .cover { aspect-ratio: 4 / 5; }
+.cn-label .tag { position: absolute; left: 14px; right: 14px; bottom: 14px; background: var(--bg); padding: 12px 14px 14px; border-top: 3px solid var(--red); }
+.cn-label h3 { font-family: var(--head); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 4px 0 0; }
+.cn-label a:hover h3 { color: var(--red); }
+
+@media (max-width: 760px) {
+  .cn-compact { grid-template-columns: minmax(0, 1fr); }
+  .cn-compact a { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; }
+  .cn-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cn-feature .big h3 { font-size: 24px; }
+  .cn-feature .side a:first-child { border-top: 1px solid var(--line); padding-top: 16px; }
+  .cn-shelf a { flex-basis: 62%; }
+  .cn-label { grid-template-columns: minmax(0, 1fr); }
+  .cn-label .cover { aspect-ratio: 4 / 3; }
+}

@@ -1,0 +1,65 @@
+---
+import { galleryFor, href } from '../lib/galleries';
+import { slugOf, type Exhibit } from '../lib/exhibits';
+import { coverFor } from '../lib/images';
+import CardGrid from './CardGrid.astro';
+const { items, variant = 'grid' } = Astro.props as { items: Exhibit[]; variant?: string };
+const rows = items.map((e) => ({ e, g: galleryFor(e.data.gallery), c: coverFor(slugOf(e)), url: href(`/exhibits/${slugOf(e)}/`) }));
+const img = (c: any, cls = 'cover') => c ? `<img class="${cls}" src="${c.src}" alt="${c.alt.replace(/"/g, '&quot;')}" loading="lazy"${c.focus ? ` style="object-position:${c.focus}"` : ''}>` : `<span class="${cls}"></span>`;
+const [first, ...rest] = rows;
+---
+{variant === 'grid' && <CardGrid items={items} />}
+
+{variant === 'compact' && (
+  <div class="cn-compact">
+    {rows.map(({ e, g, c, url }) => (
+      <a href={url}>
+        <Fragment set:html={img(c)} />
+        <div><span class="topic-link">{g.name}</span><h3>{e.data.title}</h3><p>{e.data.dek}</p></div>
+      </a>
+    ))}
+  </div>
+)}
+
+{variant === 'feature' && first && (
+  <div class="cn-feature">
+    <a class="big" href={first.url}>
+      <Fragment set:html={img(first.c)} />
+      <span class="topic-link">{first.g.name}</span>
+      <h3>{first.e.data.title}</h3>
+      <p>{first.e.data.dek}</p>
+      <span class="meta soon">In research, coming soon</span>
+    </a>
+    <div class="side">
+      {rest.map(({ e, g, url }) => (
+        <a href={url}><span class="topic-link">{g.name}</span><h3>{e.data.title}</h3></a>
+      ))}
+    </div>
+  </div>
+)}
+
+{variant === 'shelf' && (
+  <div class="cn-shelf-wrap">
+    <div class="cn-shelf">
+      {rows.map(({ e, g, c, url }) => (
+        <a href={url}>
+          <Fragment set:html={img(c)} />
+          <span class="topic-link">{g.name}</span>
+          <h3>{e.data.title}</h3>
+        </a>
+      ))}
+    </div>
+    <p class="meta">Scroll sideways for more</p>
+  </div>
+)}
+
+{variant === 'label' && (
+  <div class="cn-label">
+    {rows.map(({ e, g, c, url }) => (
+      <a href={url}>
+        <Fragment set:html={img(c)} />
+        <div class="tag"><span class="topic-link">{g.name}</span><h3>{e.data.title}</h3></div>
+      </a>
+    ))}
+  </div>
+)}

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import CardGrid from '../components/CardGrid.astro';
+import ComingNext from '../components/ComingNext.astro';
 import StoryList from '../components/StoryList.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { galleryFor, href } from '../lib/galleries';
@@ -8,6 +8,7 @@ import { allExhibits, slugOf } from '../lib/exhibits';
 import { coverFor } from '../lib/images';
 import { site } from '../site.config';
 
+const variant = 'label';
 const exhibits = await allExhibits();
 const featured = exhibits.find((e) => e.data.featured && e.data.status === 'published') ?? exhibits.find((e) => e.data.status === 'published') ?? exhibits[0];
 const published = exhibits.filter((e) => e !== featured && e.data.status === 'published');
@@ -29,7 +30,7 @@ const link = href(`/exhibits/${slugOf(featured)}/`);
       <a class="topic-link" href={href(`/galleries/${fg.slug}/`)}>{fg.name}</a>
       <h1><a href={link}>{featured.data.title}</a></h1>
       <p class="dek">{featured.data.dek}</p>
-      <p class="meta byline">By {site.author}, {fdate}{featured.data.readingTime ? `. ${featured.data.readingTime} to read` : ''}</p>
+      <p class="meta byline">By {site.author}, {fdate}{featured.data.readingTime ? `. ${featured.data.readingTime} to read` : ''}{featured.data.sources.length ? `, ${featured.data.sources.length} sources` : ''}</p>
       <a class="read-more" href={link}>Read the article</a>
     </div>
   </section>
@@ -46,7 +47,7 @@ const link = href(`/exhibits/${slugOf(featured)}/`);
   {coming.length > 0 && (
     <section class="page home-block">
       <h2 class="section-title">Coming next</h2>
-      <CardGrid items={coming} />
+      <ComingNext items={coming} variant={variant} />
     </section>
   )}
 

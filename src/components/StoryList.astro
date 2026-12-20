@@ -17,7 +17,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
           <h3>{e.data.title}</h3>
           <p>{e.data.dek}</p>
           {e.data.status === 'published'
-            ? <span class="meta">{fmt(e.data.date)}{e.data.readingTime ? `, ${e.data.readingTime.toLowerCase()} to read` : ''}</span>
+            ? <span class="meta">{fmt(e.data.date)}{e.data.readingTime ? `, ${e.data.readingTime.toLowerCase()} to read` : ''}{e.data.sources.length ? `, ${e.data.sources.length} sources` : ''}</span>
             : <span class="meta soon">In research, coming soon</span>}
         </div>
       </a>

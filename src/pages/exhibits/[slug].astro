@@ -33,6 +33,7 @@ const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: '
       <dl class="specs">
         {d.evidence && <><dt>Evidence</dt><dd>{d.evidence}</dd></>}
         {d.readingTime && <><dt>Reading</dt><dd>{d.readingTime}</dd></>}
+        {d.sources.length > 0 && <><dt>Sources</dt><dd><a href="#sources">{d.sources.length}, listed at the end</a></dd></>}
         {d.status === 'published' ? <><dt>Published</dt><dd>{catalogued}</dd></> : <><dt>Status</dt><dd>In research</dd></>}
       </dl>
     </header>
@@ -113,6 +114,7 @@ const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: '
       });
       function close() { pop.hidden = true; pop.innerHTML = ''; }
       document.addEventListener('click', function (e) {
+        if (e.target.closest('a[href$="#sources"]')) { document.getElementById('sources').open = true; }
         var a = e.target.closest('a.cite');
         if (!a) { if (!e.target.closest('#cite-pop')) close(); return; }
         e.preventDefault();
