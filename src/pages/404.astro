@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/galleries';
+---
+<Base title="Lost in the tunnels">
+  <section class="exhibit-head" style="padding-bottom:40px">
+    <span class="label red">Error 404</span>
+    <h1>You have wandered too far down.</h1>
+    <p class="dek">This corridor leads nowhere. Perhaps the exhibit was moved, or never existed at all.</p>
+    <a class="btn" href={href('/')} style="align-self:center">Return to the entrance →</a>
+  </section>
+</Base>

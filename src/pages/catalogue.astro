@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import ExhibitList from '../components/ExhibitList.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { galleries, fieldGuide, href } from '../lib/galleries';
+import { allExhibits } from '../lib/exhibits';
+
+const exhibits = await allExhibits();
+const groups = [...galleries, fieldGuide]
+  .map((g) => ({ g, items: exhibits.filter((e) => e.data.gallery === g.slug) }))
+  .filter((x) => x.items.length);
+---
+<Base title="The Catalogue" description="Every exhibit in the cabinet, by gallery.">
+  <section class="exhibit-head">
+    <span class="label red">The complete holdings</span>
+    <h1>The Catalogue</h1>
+    <p class="dek">Every exhibit in the cabinet, arranged by gallery.</p>
+  </section>
+  <div class="narrow">
+    {groups.map(({ g, items }) => (
+      <section class="section">
+        <div class="list-head">
+          <h2 class="h-display" style="font-size:clamp(26px,5vw,34px)">{g.name}</h2>
+          <a href={href(`/galleries/${g.slug}/`)}>Visit gallery →</a>
+        </div>
+        <ExhibitList items={items} />
+      </section>
+    ))}
+  </div>
+  <Newsletter />
+</Base>

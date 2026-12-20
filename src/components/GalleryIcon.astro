@@ -1,0 +1,8 @@
+---
+import type { Gallery } from '../lib/galleries';
+const { gallery, size = 72 } = Astro.props as { gallery: Gallery; size?: number };
+---
+<svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+  <path d={gallery.icon.shade} fill="url(#rh-hatch)" fill-rule="evenodd"/>
+  <path d={gallery.icon.line} fill="none" stroke="#2A211A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

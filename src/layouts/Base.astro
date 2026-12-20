@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import Emblem from '../components/Emblem.astro';
+import { site } from '../site.config';
+import { galleries, href } from '../lib/galleries';
+
+interface Props { title?: string; description?: string; home?: boolean; current?: string; }
+const { title, description = site.description, home = false, current = '' } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · A cabinet of curious questions`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{pageTitle}</title>
+  {import.meta.env.PUBLIC_PREVIEW === '1' && <meta name="claude:search" content="A preview of the Rabbit Hole Research website, a research and curiosity publication styled like an antique cabinet of curiosities. Readers browse six galleries on movies and series, mythology, history, psychological and philosophical concepts, industries and sports, and read illustrated exhibit articles with sources. Looks like an old printed journal with engravings, double rules and museum labels.">}
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:title" content={pageTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#EDE6D6">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <pattern id="rh-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#2A211A" stroke-width="1.1"/></pattern>
+    <pattern id="rh-cross" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4M0 0H4" stroke="#2A211A" stroke-width="1.1"/></pattern>
+  </defs></svg>
+  <div class="wrap">
+    <div class="topline">Vol. I · Est. MMXXVI · Made in India</div>
+    {home ? (
+      <header class="masthead">
+        <Emblem />
+        <h1>{site.name}</h1>
+        <p class="subtitle">{site.subtitle}</p>
+      </header>
+    ) : (
+      <header class="masthead compact">
+        <a href={href('/')} aria-label={`${site.name}, home`}><Emblem size={64} /></a>
+        <a class="site-name" href={href('/')}>{site.name}</a>
+      </header>
+    )}
+    <hr class="double-rule">
+    <nav class="gallery-nav" aria-label="Galleries">
+      {galleries.map((g) => (
+        <a href={href(`/galleries/${g.slug}/`)} aria-current={current === g.slug ? 'page' : undefined}>{g.short}</a>
+      ))}
+      <a class="accent" href={href('/#subscribe')}>Subscribe</a>
+    </nav>
+    <hr class="double-rule">
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Footer">
+        <a href={href('/about/')}>About</a>
+        <a href={href('/catalogue/')}>The Catalogue</a>
+        <a href={href('/about/#rules')}>Our Method</a>
+        <a href={`mailto:${site.email}?subject=A%20question%20for%20the%20cabinet`}>Suggest a Question</a>
+      </nav>
+      <p>Compiled with curiosity by {site.author}. Set in IM Fell, revived from 17th-century types.</p>
+      <p class="label faded" style="font-style:normal">© MMXXVI {site.domain}</p>
+    </footer>
+  </div>
+</body>
+</html>

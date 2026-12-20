@@ -1,0 +1,17 @@
+---
+const rules = [
+  { n: 'I.', t: 'No claim without a source.', d: 'Every fact is linked to the paper, dataset or record it came from.' },
+  { n: 'II.', t: 'Show the method.', d: 'How we looked, what we found, and what we could not know.' },
+  { n: 'III.', t: 'Plain words.', d: 'Research told as a story, never buried in jargon.' },
+];
+---
+<div class="plaque" id="rules">
+  <div class="inner">
+    <h2>Rules of the Cabinet</h2>
+    <div class="rules">
+      {rules.map((r) => (
+        <div class="rule"><span class="n">{r.n}</span><span><span class="t">{r.t}</span><span class="d">{r.d}</span></span></div>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import ExhibitList from '../../components/ExhibitList.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import Ornament from '../../components/Ornament.astro';
+import { galleryFor, href } from '../../lib/galleries';
+import { allExhibits, slugOf } from '../../lib/exhibits';
+
+export async function getStaticPaths() {
+  const all = await allExhibits();
+  return all.map((e) => ({ params: { slug: slugOf(e) }, props: { e, all } }));
+}
+const { e, all } = Astro.props;
+const d = e.data;
+const g = galleryFor(d.gallery);
+const { Content } = await render(e);
+const sameGallery = all.filter((x) => x !== e && x.data.gallery === d.gallery);
+const related = [...sameGallery, ...all.filter((x) => x !== e && x.data.gallery !== d.gallery)].slice(0, 3);
+const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={d.title} description={d.dek} current={d.gallery}>
+  <article>
+    <header class="exhibit-head">
+      <a class="crumb" href={href(`/galleries/${g.slug}/`)}>← {g.name}</a>
+      <span class="label red">Exhibit No. {d.number}</span>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.dek}</p>
+      <dl class="specs">
+        {d.evidence && <><dt>Evidence</dt><dd>{d.evidence}</dd></>}
+        {d.readingTime && <><dt>Reading</dt><dd>{d.readingTime}</dd></>}
+        <dt>Status</dt><dd>{d.status === 'published' ? 'On display' : 'In research'}</dd>
+        <dt>Catalogued</dt><dd>{catalogued}</dd>
+      </dl>
+    </header>
+
+    {d.figure !== 'none' && (
+      <figure class="plate">
+        <Plate kind={d.figure} />
+        {d.figureCaption && <figcaption class="plate-caption">{d.figureCaption}</figcaption>}
+      </figure>
+    )}
+
+    <div class="narrow">
+      {d.summary.length > 0 && (
+        <aside class="summary-card" aria-labelledby="summary-h">
+          <h2 id="summary-h">{d.status === 'published' ? 'In thirty seconds' : 'Under investigation'}</h2>
+          <ol>{d.summary.map((s) => <li>{s}</li>)}</ol>
+        </aside>
+      )}
+
+      {d.status === 'in-research' && (
+        <p class="in-research">This exhibit is still being assembled in the back room. Subscribe below to hear when it goes on display.</p>
+      )}
+
+      <div class="prose"><Content /></div>
+
+      {(d.method || d.sources.length > 0) && (
+        <section class="knowing">
+          <div class="plaque"><div class="inner">
+            <h2>How we know this</h2>
+            {d.method && <p class="method">{d.method}</p>}
+            {d.sources.length > 0 && (
+              <ol class="sources">
+                {d.sources.map((s) => (
+                  <li>
+                    {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}
+                    {s.note && <span class="note">{s.note}</span>}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div></div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <Ornament />
+            <h2 style="font-size:clamp(28px,5.5vw,38px)">Further down the hole</h2>
+          </div>
+          <ExhibitList items={related} />
+        </section>
+      )}
+    </div>
+  </article>
+  <Newsletter />
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Rules from '../components/Rules.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Emblem from '../components/Emblem.astro';
+import { site } from '../site.config';
+---
+<Base title="About the Cabinet" description="Who keeps this cabinet of curious questions, and how it works.">
+  <section class="exhibit-head">
+    <Emblem size={110} />
+    <span class="label red">About</span>
+    <h1>About the Cabinet</h1>
+    <p class="dek">A collection of questions that would not leave me alone.</p>
+  </section>
+  <article class="prose narrow">
+    <p>Some questions refuse to stay small. You look something up, open a second tab, then a fifth, and two hours later you are deep inside a decades-old research paper about something you had never thought about before. This cabinet is where those afternoons end up.</p>
+    <p>Each exhibit starts with one question about films and series, myth, history, a big idea from psychology or philosophy, an industry, or sport. I follow it into the research, the data and the original sources, and then write up what I found in plain words, with every source on display so you can check my working.</p>
+    <h2>Who keeps the cabinet</h2>
+    <p>I am {site.author}, a consultant by day who spends far too much time researching things nobody asked me to research. [Add a few lines about yourself: where you are from, what you do, and why you started this.]</p>
+    <h2>Suggest a question</h2>
+    <p>If something has been bothering you, write to <a href={`mailto:${site.email}`}>{site.email}</a>. The best questions become exhibits.</p>
+  </article>
+  <section class="section narrow"><Rules /></section>
+  <Newsletter />
+</Base>

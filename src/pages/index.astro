@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Plate from '../components/Plate.astro';
+import Ornament from '../components/Ornament.astro';
+import GalleryIcon from '../components/GalleryIcon.astro';
+import ExhibitList from '../components/ExhibitList.astro';
+import Rules from '../components/Rules.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { galleries, galleryFor, href } from '../lib/galleries';
+import { allExhibits, slugOf } from '../lib/exhibits';
+
+const exhibits = await allExhibits();
+const featured = exhibits.find((e) => e.data.featured) ?? exhibits[0];
+const recent = exhibits.filter((e) => e !== featured).slice(0, 6);
+const fg = featured ? galleryFor(featured.data.gallery) : null;
+---
+<Base home>
+  {featured && fg && (
+    <section class="section">
+      <div class="frame"><div class="inner feature">
+        {featured.data.figure !== 'none' && (
+          <figure>
+            <Plate kind={featured.data.figure} />
+            {featured.data.figureCaption && <figcaption>{featured.data.figureCaption}</figcaption>}
+          </figure>
+        )}
+        <div class="text">
+          <div class="label red">Exhibit No. {featured.data.number} · {fg.name}</div>
+          <h2><a href={href(`/exhibits/${slugOf(featured)}/`)}>{featured.data.title}</a></h2>
+          <p>{featured.data.dek}</p>
+          <dl class="specs">
+            {featured.data.evidence && <><dt>Evidence</dt><dd>{featured.data.evidence}</dd></>}
+            {featured.data.readingTime && <><dt>Reading</dt><dd>{featured.data.readingTime}</dd></>}
+            <dt>Status</dt><dd>{featured.data.status === 'published' ? 'On display' : 'In research'}</dd>
+          </dl>
+          <a class="btn" href={href(`/exhibits/${slugOf(featured)}/`)}>Examine the exhibit →</a>
+        </div>
+      </div></div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="section-head">
+      <Ornament />
+      <h2>The Six Galleries</h2>
+      <p>Wander in anywhere. The corridors connect.</p>
+    </div>
+    <div class="galleries">
+      {galleries.map((g) => (
+        <a class="gallery-card" href={href(`/galleries/${g.slug}/`)}>
+          <span class="no">{g.topic}</span>
+          <GalleryIcon gallery={g} />
+          <span class="name">{g.name}</span>
+          <span class="line">{g.line}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="list-head">
+      <h2 class="h-display">Recent Acquisitions</h2>
+      <a href={href('/catalogue/')}>The full catalogue →</a>
+    </div>
+    <ExhibitList items={recent} />
+  </section>
+
+  <section class="section"><Rules /></section>
+  <Newsletter />
+</Base>

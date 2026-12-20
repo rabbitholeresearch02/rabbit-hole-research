@@ -1,0 +1,18 @@
+---
+import { galleryFor, href } from '../lib/galleries';
+import { slugOf, type Exhibit } from '../lib/exhibits';
+const { items } = Astro.props as { items: Exhibit[] };
+---
+{items.map((e) => {
+  const g = galleryFor(e.data.gallery);
+  return (
+    <a class="entry" href={href(`/exhibits/${slugOf(e)}/`)}>
+      <span class="label faded">
+        Cat. No. {e.data.number} · {g.name}{e.data.readingTime ? ` · ${e.data.readingTime}` : ''}
+        {e.data.status === 'in-research' && <span class="tag-open">In research</span>}
+      </span>
+      <span class="title">{e.data.title}</span>
+      <span class="dek">{e.data.dek}</span>
+    </a>
+  );
+})}

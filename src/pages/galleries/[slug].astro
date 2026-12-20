@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import GalleryIcon from '../../components/GalleryIcon.astro';
+import ExhibitList from '../../components/ExhibitList.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { galleries, fieldGuide, href } from '../../lib/galleries';
+import { allExhibits } from '../../lib/exhibits';
+
+export function getStaticPaths() {
+  return [...galleries, fieldGuide].map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props;
+const items = (await allExhibits()).filter((e) => e.data.gallery === g.slug);
+---
+<Base title={g.name} description={g.intro} current={g.slug}>
+  <section class="exhibit-head">
+    <span class="label red">{g.slug === 'field-guide' ? 'Field Guide' : `Gallery ${g.no} · ${g.topic}`}</span>
+    <GalleryIcon gallery={g} size={96} />
+    <h1>{g.name}</h1>
+    <p class="dek">{g.intro}</p>
+  </section>
+  <section class="section narrow">
+    <div class="list-head">
+      <h2 class="h-display" style="font-size:clamp(26px,5vw,34px)">On display</h2>
+      <a href={href('/catalogue/')}>All galleries →</a>
+    </div>
+    {items.length ? <ExhibitList items={items} /> : <p class="in-research">This gallery is still being arranged. The first exhibit arrives soon.</p>}
+  </section>
+  <Newsletter />
+</Base>
