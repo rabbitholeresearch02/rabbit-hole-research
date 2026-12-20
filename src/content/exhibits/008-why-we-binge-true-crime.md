@@ -1,7 +1,7 @@
 ---
 title: "Why Can't We Stop Watching the Worst Things Humans Do?"
 number: "008"
-gallery: concepts
+gallery: movies-and-series
 dek: A four-hundred-year-old appetite, a billion hours of viewing, and a possible gap between the danger we binge and the danger we actually face.
 date: 2026-12-20
 status: published
