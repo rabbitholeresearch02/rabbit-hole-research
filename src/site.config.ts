@@ -7,5 +7,5 @@ export const site = {
   email: 'hello@rabbitholeresearch.in',
   domain: 'rabbitholeresearch.in',
   // Newsletter: create a free Buttondown account, then replace YOUR_USERNAME below.
-  newsletterAction: 'https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME',
+  newsletterAction: 'https://buttondown.com/api/emails/embed-subscribe/rabbitholeresearch',
 };
