@@ -558,3 +558,22 @@ img { max-width: 100%; height: auto; }
   .cn-label { grid-template-columns: minmax(0, 1fr); }
   .cn-label .cover { aspect-ratio: 4 / 3; }
 }
+
+/* ================= Article: contents list, part dividers, part answers ================= */
+.legacy .b-toc { margin: 6px 0 18px; padding-left: 26px; }
+.legacy .b-toc li { margin: 0 0 10px; font-size: 18px; line-height: 1.5; }
+.legacy .b-toc a { text-decoration: none; color: var(--ink); }
+.legacy .b-toc a b { color: var(--red); }
+.legacy .b-toc a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.legacy .b-part { border-top: 2px solid var(--ink); margin-top: 40px; padding: 28px 0 0; text-align: center; }
+.legacy .b-part .b-tag { color: var(--red); font-style: normal; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 13px !important; }
+.legacy .b-part h2 { font-size: clamp(30px, 5.4vw, 42px); margin-bottom: 0; }
+.legacy .b-sec.b-part + .b-sec { border-top: 0; padding-top: 22px; }
+.legacy .b-answer { border-top: 0; margin: 18px 0 6px; padding: 18px 22px; background: #F3EEE5; }
+.legacy .b-answer .b-tag { color: var(--red); font-style: normal; font-weight: 600; margin-bottom: 6px !important; }
+.legacy .b-answer p { font-family: var(--display); font-size: clamp(19px, 2.8vw, 22px); line-height: 1.5; margin: 0; }
+.legacy .b-sec.b-answer + .b-sec { border-top: 0; }
+.legacy .b-tree .b-conf { margin: 0 8px 0 0; font-weight: 600; }
+.legacy .b-intro { font-family: var(--display); font-style: italic; font-size: clamp(19px, 2.6vw, 21px); line-height: 1.55; color: var(--ink-soft); margin: 0 0 26px !important; }
+.legacy .b-case p { margin: 0 0 .7em; }
+.legacy .b-case p:last-child { margin-bottom: 0; }
