@@ -27,9 +27,9 @@ const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: '
   <article>
     <header class="exhibit-head">
       <a class="crumb" href={href(`/galleries/${g.slug}/`)}>← {g.name}</a>
-      <span class="label">By {site.author}</span>
       <h1>{d.title}</h1>
       <p class="dek">{d.dek}</p>
+      <span class="label">By {site.author}</span>
       <dl class="specs">
         {d.evidence && <><dt>Evidence</dt><dd>{d.evidence}</dd></>}
         {d.readingTime && <><dt>Reading</dt><dd>{d.readingTime}</dd></>}
@@ -71,14 +71,17 @@ const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: '
             <h2>How we know this</h2>
             {d.method && <p class="method">{d.method}</p>}
             {d.sources.length > 0 && (
-              <ol class="sources">
-                {d.sources.map((s) => (
-                  <li>
-                    {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}
-                    {s.note && <span class="note">{s.note}</span>}
-                  </li>
-                ))}
-              </ol>
+              <details class="src-toggle" id="sources">
+                <summary><span class="show">Show all {d.sources.length} sources</span><span class="hide">Hide sources</span></summary>
+                <ol class="sources">
+                  {d.sources.map((s, i) => (
+                    <li id={`src-${i + 1}`}>
+                      {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}
+                      {s.note && <span class="note">{s.note}</span>}
+                    </li>
+                  ))}
+                </ol>
+              </details>
             )}
           </div></div>
         </section>
@@ -94,4 +97,43 @@ const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: '
     </section>
   )}
   <Newsletter />
+  <div class="cite-pop" id="cite-pop" role="dialog" aria-live="polite" hidden></div>
+  <script is:inline>
+    (function () {
+      var list = document.querySelectorAll('.sources li');
+      if (!list.length) return;
+      var pop = document.getElementById('cite-pop');
+      function item(n) { return document.getElementById('src-' + n); }
+      // Turn every [n] in the article into a tappable number.
+      document.querySelectorAll('.prose sup').forEach(function (sup) {
+        var html = sup.textContent.replace(/\[(\d+)\]/g, function (m, n) {
+          return item(n) ? '<a class="cite" href="#src-' + n + '" data-n="' + n + '">[' + n + ']</a>' : m;
+        });
+        sup.innerHTML = html;
+      });
+      function close() { pop.hidden = true; pop.innerHTML = ''; }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a.cite');
+        if (!a) { if (!e.target.closest('#cite-pop')) close(); return; }
+        e.preventDefault();
+        var li = item(a.dataset.n);
+        pop.innerHTML = '<span class="cite-n">Source ' + a.dataset.n + '</span>' + li.innerHTML +
+          '<button type="button" class="cite-all">See all sources</button>';
+        pop.hidden = false;
+        var r = a.getBoundingClientRect();
+        var w = Math.min(360, window.innerWidth - 24);
+        pop.style.width = w + 'px';
+        var left = Math.max(12, Math.min(r.left + window.scrollX - w / 2, window.scrollX + window.innerWidth - w - 12));
+        pop.style.left = left + 'px';
+        pop.style.top = (r.bottom + window.scrollY + 8) + 'px';
+        pop.querySelector('.cite-all').onclick = function () {
+          close();
+          var d = document.getElementById('sources'); d.open = true;
+          li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          li.classList.add('flash'); setTimeout(function () { li.classList.remove('flash'); }, 1600);
+        };
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
 </Base>

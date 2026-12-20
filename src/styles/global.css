@@ -359,17 +359,19 @@ img { max-width: 100%; height: auto; }
   --mono: 'Source Serif 4', Georgia, serif;
   color: var(--ink); font-family: var(--body);
 }
-.legacy .narrow { max-width: 700px; }
+.legacy { --col: 820px; }
+.legacy .narrow { max-width: var(--col); }
 
 /* Head */
 .legacy .exhibit-head { gap: 14px; padding-top: clamp(36px, 6vw, 64px); }
 .legacy .crumb { font-size: 16px; font-style: italic; }
 .legacy .exhibit-head .label { font-family: var(--body); font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--muted); }
-.legacy .exhibit-head h1 { font-weight: 600; font-size: clamp(34px, 6.4vw, 58px); line-height: 1.08; letter-spacing: -.012em; }
-.legacy .exhibit-head .dek { font-size: clamp(19px, 2.6vw, 22px); color: #3B342E; }
+.legacy .exhibit-head h1 { max-width: var(--col); font-weight: 600; font-size: clamp(34px, 6.4vw, 58px); line-height: 1.08; letter-spacing: -.012em; }
+.legacy .exhibit-head .dek { max-width: var(--col); font-size: clamp(19px, 2.6vw, 22px); color: #3B342E; }
+.legacy .exhibit-head .specs { max-width: var(--col); }
 .legacy .specs { border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 15.5px; color: var(--ink-soft); }
 .legacy .specs dt { font-weight: 600; }
-.article-cover { max-width: 1000px; margin: 34px auto 0; }
+.article-cover { max-width: var(--col); margin: 34px auto 0; }
 .article-cover img { display: block; width: 100%; height: auto; }
 
 /* Summary: a plain list between two hairlines, no box */
@@ -378,8 +380,8 @@ img { max-width: 100%; height: auto; }
 .legacy .summary-card ol { font-size: 18px; }
 
 /* Body text */
-.legacy .prose { font-size: 19px; line-height: 1.7; }
-.legacy .prose .brief { font-size: 18.5px; line-height: 1.68; }
+.legacy .prose { font-size: 20px; line-height: 1.7; }
+.legacy .prose .brief { font-size: 19.5px; line-height: 1.68; }
 .legacy .prose > p:first-of-type::first-letter { font-weight: 600; }
 .legacy .brief h2 { font-weight: 600; font-size: clamp(25px, 4.4vw, 32px); line-height: 1.18; letter-spacing: -.008em; }
 .legacy .brief h3 { font-weight: 600; }
@@ -436,7 +438,7 @@ img { max-width: 100%; height: auto; }
 
 /* Pictures inside the article */
 .legacy .b-fig { margin: 22px 0 26px; }
-.legacy .b-fig img { display: block; width: auto; max-width: 100%; max-height: 640px; height: auto; border: 0; margin: 0 auto; }
+.legacy .b-fig img { display: block; width: 100%; height: auto; border: 0; margin: 0; }
 .legacy .b-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); font-style: italic; }
 .legacy .b-fig figcaption a { color: var(--muted); }
 
@@ -452,3 +454,21 @@ img { max-width: 100%; height: auto; }
 .legacy .sources { color: var(--ink-soft); font-size: 15.5px; }
 .legacy .sources a { color: var(--red); text-underline-offset: 2px; }
 .legacy .sources .note { color: var(--muted); }
+
+/* Sources: collapsed list, and tappable numbers in the text */
+.legacy .src-toggle summary { cursor: pointer; list-style: none; color: var(--red); font-weight: 600; font-size: 16.5px; padding: 6px 0; display: inline-block; border-bottom: 1px solid currentColor; }
+.legacy .src-toggle summary::-webkit-details-marker { display: none; }
+.legacy .src-toggle .hide, .legacy .src-toggle[open] .show { display: none; }
+.legacy .src-toggle[open] .hide { display: inline; }
+.legacy .src-toggle[open] .sources { margin-top: 18px; }
+.legacy .sources { display: block; columns: 2; column-gap: 40px; font-size: 14.5px; line-height: 1.45; padding-left: 28px; }
+.legacy .sources li { break-inside: avoid; margin-bottom: 9px; }
+.legacy .sources li.flash { background: #F3E3C8; transition: background .4s; }
+@media (max-width: 700px) { .legacy .sources { columns: 1; } }
+.prose a.cite { color: var(--red); text-decoration: none; }
+.prose a.cite:hover { text-decoration: underline; }
+.cite-pop { position: absolute; z-index: 50; background: #fff; border: 1px solid #D8D1C4; box-shadow: 0 8px 28px rgba(31,26,22,.14); padding: 14px 16px; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: var(--text); }
+.cite-pop .cite-n { display: block; font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 4px; }
+.cite-pop a { color: var(--red); }
+.cite-pop .note { display: block; font-style: italic; color: var(--muted); margin-top: 4px; }
+.cite-pop .cite-all { display: block; margin-top: 10px; background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--serif); font-size: 14px; text-decoration: underline; cursor: pointer; }
