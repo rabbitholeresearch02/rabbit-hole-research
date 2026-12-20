@@ -1,5 +1,5 @@
 ---
-title: "Why Can't We Stop Watching the Worst Things Humans Do?"
+title: "Why Can't We Stop Watching True Crime?"
 number: "008"
 gallery: movies-and-series
 dek: "People have followed crime stories for 400 years. But the danger we watch may not be the danger we actually face."
