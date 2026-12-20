@@ -1,0 +1,26 @@
+---
+import { galleryFor, href } from '../lib/galleries';
+import { slugOf, type Exhibit } from '../lib/exhibits';
+import { coverFor } from '../lib/images';
+const { items, showTopic = true } = Astro.props as { items: Exhibit[]; showTopic?: boolean };
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<div class="story-list">
+  {items.map((e) => {
+    const g = galleryFor(e.data.gallery);
+    const c = coverFor(slugOf(e));
+    return (
+      <a class="story" href={href(`/exhibits/${slugOf(e)}/`)}>
+        {c ? <img class="cover" src={c.src} alt={c.alt} loading="lazy" style={c.focus ? `object-position:${c.focus}` : undefined} /> : <span class="cover" style="aspect-ratio:3/2" aria-hidden="true"></span>}
+        <div>
+          {showTopic && <span class="topic-link">{g.name}</span>}
+          <h3>{e.data.title}</h3>
+          <p>{e.data.dek}</p>
+          {e.data.status === 'published'
+            ? <span class="meta">{fmt(e.data.date)}{e.data.readingTime ? `, ${e.data.readingTime.toLowerCase()} to read` : ''}</span>
+            : <span class="meta soon">In research, coming soon</span>}
+        </div>
+      </a>
+    );
+  })}
+</div>

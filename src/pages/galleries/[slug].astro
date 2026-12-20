@@ -1,30 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
-import GalleryIcon from '../../components/GalleryIcon.astro';
-import ExhibitList from '../../components/ExhibitList.astro';
+import StoryList from '../../components/StoryList.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { galleries, fieldGuide, href } from '../../lib/galleries';
+import { galleries, fieldGuide } from '../../lib/galleries';
 import { allExhibits } from '../../lib/exhibits';
 
 export function getStaticPaths() {
   return [...galleries, fieldGuide].map((g) => ({ params: { slug: g.slug }, props: { g } }));
 }
 const { g } = Astro.props;
-const items = (await allExhibits()).filter((e) => e.data.gallery === g.slug);
+const all = (await allExhibits()).filter((e) => e.data.gallery === g.slug);
+const items = [...all.filter((e) => e.data.status === 'published'), ...all.filter((e) => e.data.status !== 'published')];
 ---
 <Base title={g.name} description={g.intro} current={g.slug}>
-  <section class="exhibit-head">
-    <span class="label red">{g.slug === 'field-guide' ? 'Field Guide' : `Gallery ${g.no} · ${g.topic}`}</span>
-    <GalleryIcon gallery={g} size={96} />
-    <h1>{g.name}</h1>
-    <p class="dek">{g.intro}</p>
-  </section>
-  <section class="section narrow">
-    <div class="list-head">
-      <h2 class="h-display" style="font-size:clamp(26px,5vw,34px)">On display</h2>
-      <a href={href('/catalogue/')}>All galleries →</a>
+  <div class="page">
+    <header class="page-head">
+      <h1>{g.name}</h1>
+      <p>{g.intro}</p>
+    </header>
+    <div class="page-body">
+      {items.length ? <StoryList items={items} showTopic={false} /> : <p class="soon" style="text-align:center">The first article on this topic is being researched now.</p>}
     </div>
-    {items.length ? <ExhibitList items={items} /> : <p class="in-research">This gallery is still being arranged. The first exhibit arrives soon.</p>}
-  </section>
+  </div>
   <Newsletter />
 </Base>

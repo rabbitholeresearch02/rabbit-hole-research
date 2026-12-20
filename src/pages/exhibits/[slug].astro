@@ -2,11 +2,12 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
-import ExhibitList from '../../components/ExhibitList.astro';
+import CardGrid from '../../components/CardGrid.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import Ornament from '../../components/Ornament.astro';
 import { galleryFor, href } from '../../lib/galleries';
 import { allExhibits, slugOf } from '../../lib/exhibits';
+import { coverFor } from '../../lib/images';
+import { site } from '../../site.config';
 
 export async function getStaticPaths() {
   const all = await allExhibits();
@@ -18,22 +19,30 @@ const g = galleryFor(d.gallery);
 const { Content } = await render(e);
 const sameGallery = all.filter((x) => x !== e && x.data.gallery === d.gallery);
 const related = [...sameGallery, ...all.filter((x) => x !== e && x.data.gallery !== d.gallery)].slice(0, 3);
+const cover = coverFor(slugOf(e));
 const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={d.title} description={d.dek} current={d.gallery}>
+<Base title={d.title} description={d.dek} current={d.gallery} image={cover?.src} article>
+  <div class="wrap legacy">
   <article>
     <header class="exhibit-head">
       <a class="crumb" href={href(`/galleries/${g.slug}/`)}>← {g.name}</a>
-      <span class="label red">Exhibit No. {d.number}</span>
+      <span class="label">By {site.author}</span>
       <h1>{d.title}</h1>
       <p class="dek">{d.dek}</p>
       <dl class="specs">
         {d.evidence && <><dt>Evidence</dt><dd>{d.evidence}</dd></>}
         {d.readingTime && <><dt>Reading</dt><dd>{d.readingTime}</dd></>}
-        <dt>Status</dt><dd>{d.status === 'published' ? 'On display' : 'In research'}</dd>
-        <dt>Catalogued</dt><dd>{catalogued}</dd>
+        {d.status === 'published' ? <><dt>Published</dt><dd>{catalogued}</dd></> : <><dt>Status</dt><dd>In research</dd></>}
       </dl>
     </header>
+
+    {cover && (
+      <figure class="article-cover">
+        <img src={cover.src} alt={cover.alt} style={cover.focus ? `object-position:${cover.focus}` : undefined} />
+        <figcaption class="credit">{cover.caption} <a href={cover.source} rel="noopener" target="_blank">{cover.credit}</a>.</figcaption>
+      </figure>
+    )}
 
     {d.figure !== 'none' && (
       <figure class="plate">
@@ -75,16 +84,14 @@ const catalogued = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: '
         </section>
       )}
 
-      {related.length > 0 && (
-        <section class="section">
-          <div class="section-head">
-            <Ornament />
-            <h2 style="font-size:clamp(28px,5.5vw,38px)">Further down the hole</h2>
-          </div>
-          <ExhibitList items={related} />
-        </section>
-      )}
     </div>
   </article>
+  </div>
+  {related.length > 0 && (
+    <section class="after-article">
+      <h2 class="section-title">More to read</h2>
+      <CardGrid items={related} />
+    </section>
+  )}
   <Newsletter />
 </Base>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ExhibitList from '../components/ExhibitList.astro';
+import StoryList from '../components/StoryList.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { galleries, fieldGuide, href } from '../lib/galleries';
 import { allExhibits } from '../lib/exhibits';
@@ -10,22 +10,20 @@ const groups = [...galleries, fieldGuide]
   .map((g) => ({ g, items: exhibits.filter((e) => e.data.gallery === g.slug) }))
   .filter((x) => x.items.length);
 ---
-<Base title="The Catalogue" description="Every exhibit in the cabinet, by gallery.">
-  <section class="exhibit-head">
-    <span class="label red">The complete holdings</span>
-    <h1>The Catalogue</h1>
-    <p class="dek">Every exhibit in the cabinet, arranged by gallery.</p>
-  </section>
-  <div class="narrow">
-    {groups.map(({ g, items }) => (
-      <section class="section">
-        <div class="list-head">
-          <h2 class="h-display" style="font-size:clamp(26px,5vw,34px)">{g.name}</h2>
-          <a href={href(`/galleries/${g.slug}/`)}>Visit gallery →</a>
-        </div>
-        <ExhibitList items={items} />
-      </section>
-    ))}
+<Base title="All articles" description="Every article on Rabbit Hole Research, by topic.">
+  <div class="page">
+    <header class="page-head">
+      <h1>All articles</h1>
+      <p>Everything published so far, and what is being researched next, arranged by topic.</p>
+    </header>
+    <div class="page-body">
+      {groups.map(({ g, items }) => (
+        <section class="topic-group">
+          <h2 class="section-title">{g.name} <a class="all" href={href(`/galleries/${g.slug}/`)}>Open topic</a></h2>
+          <StoryList items={items} showTopic={false} />
+        </section>
+      ))}
+    </div>
   </div>
   <Newsletter />
 </Base>

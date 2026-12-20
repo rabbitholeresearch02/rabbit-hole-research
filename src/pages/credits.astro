@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { allExhibits, slugOf } from '../lib/exhibits';
+import { coverFor } from '../lib/images';
+
+const rows = (await allExhibits()).map((e) => ({ e, c: coverFor(slugOf(e)) })).filter((x) => x.c);
+---
+<Base title="Picture credits" description="Where the pictures on Rabbit Hole Research come from.">
+  <div class="page">
+    <header class="page-head">
+      <h1>Picture credits</h1>
+      <p>Every cover picture on this site is a public-domain work. Each one links to its record on Wikimedia Commons.</p>
+    </header>
+    <ul class="credits">
+      {rows.map(({ e, c }) => (
+        <li>
+          <img class="cover" src={c!.src} alt={c!.alt} loading="lazy" style={c!.focus ? `object-position:${c!.focus}` : undefined} />
+          <div>
+            <b>{e.data.title}</b>
+            {c!.caption} <a href={c!.source} rel="noopener" target="_blank">{c!.credit}</a>.
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

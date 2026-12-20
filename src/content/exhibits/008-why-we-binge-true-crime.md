@@ -137,6 +137,7 @@ sources:
 <p class="b-tag">Layer 1 · History</p>
 <p class="b-kq">Key question: is this a streaming-era fad?</p>
 <h2>The format keeps changing. The appetite seems to stay</h2>
+<figure class="b-fig"><img src="/images/008-police-news-1888.jpg" alt="A crowded front page of The Illustrated Police News, packed with engraved scenes of the Whitechapel murders, police and mortuaries." loading="lazy"><figcaption>The Illustrated Police News, 13 October 1888, devotes its front page to the Whitechapel murders. <a href="https://commons.wikimedia.org/wiki/File:The_Illustrated_Police_News_-_13_October_1888_-_Jack_the_Ripper.jpg" target="_blank" rel="noopener">Public domain, via Wikimedia Commons</a>.</figcaption></figure>
 <div class="b-tl"><b>1500s–1600s</b><span>English crime pamphlets and broadsides spread murder stories to the masses, often with gruesome woodcuts <sup>[6]</sup>.</span></div>
 <div class="b-tl"><b>1700s–1800s</b><span>Execution ballads become the most popular kind of news song <sup>[8]</sup>. Crime broadsides are sold at the hangings themselves <sup>[7]</sup>.</span></div>
 <div class="b-tl"><b>1959</b><span>The Nanavati trial in Bombay, covered relentlessly by the tabloid Blitz, is widely called India's first media trial <sup>[9]</sup>.</span></div>
@@ -245,6 +246,7 @@ sources:
 <p class="b-tag">Layer 8 · How stories may shape our sense of risk</p>
 <p class="b-kq">Key question: does what we watch change what we fear?</p>
 <h2>Probably a little, not a lot</h2>
+<figure class="b-fig"><img src="/images/008-tv-1958.jpg" alt="A family gathered around a small television set in their living room, about 1958." loading="lazy"><figcaption>A family watching television at home, about 1958. <a href="https://commons.wikimedia.org/wiki/File:Family_watching_television_1958.jpg" target="_blank" rel="noopener">National Archives (US); public domain, via Wikimedia Commons</a>.</figcaption></figure>
 <div class="b-data"><span class="b-lab">What the data shows</span>Psychologists describe an "availability heuristic": we judge how common something is by how easily examples come to mind <sup>[40]</sup>. In a classic 1978 study, people overestimated dramatic causes of death such as homicide, and the researchers suggested unrepresentative media coverage as one possible reason <sup>[41]</sup>. But twenty years of research on TV's effect on how dangerous people think the world is found only a small average effect (.09) <sup>[42]</sup>. Vicary and Fraley speculated that true crime might feed the fear that draws women to it, but said they couldn't test this <sup>[13]</sup>.</div>
 <div class="b-inf"><span class="b-lab">What we can infer <span class="b-conf lo">Low to moderate</span></span>True crime may nudge which dangers feel most vivid, likely toward the dramatic ones. But the evidence suggests any effect on beliefs is modest, and none of it is specific to true crime.</div>
 </section>

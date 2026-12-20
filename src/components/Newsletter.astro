@@ -1,13 +1,12 @@
 ---
-import Ornament from './Ornament.astro';
 import { site } from '../site.config';
 ---
-<section id="subscribe" class="section newsletter">
-  <Ornament />
-  <h2 class="h-display">Correspondence</h2>
-  <p>Receive each new curiosity by electronic post, once a fortnight. <em>No advertisements, no nonsense.</em></p>
+<section id="subscribe" class="signup">
+  <h2>Get the next dig by email</h2>
+  <p>One email when a new article is published. Nothing else.</p>
   <form action={site.newsletterAction} method="post" target="_blank">
-    <label>Your email<input type="email" name="email" required placeholder="you@example.com" autocomplete="email"></label>
-    <button type="submit" class="btn red">Subscribe</button>
+    <label><span class="visually-hidden">Your email address</span><input type="email" name="email" required placeholder="Your email address" autocomplete="email"></label>
+    <button type="submit">Subscribe</button>
   </form>
+  <p class="fine">Free, and you can unsubscribe at any time.</p>
 </section>

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import StoryList from '../components/StoryList.astro';
+import { galleryFor } from '../lib/galleries';
+import { allExhibits } from '../lib/exhibits';
+
+const items = await allExhibits();
+const text = items.map((e) => [e.data.title, e.data.dek, galleryFor(e.data.gallery).name, ...(e.data.summary ?? [])].join(' ').toLowerCase());
+---
+<Base title="Search" description="Search every article on Rabbit Hole Research." current="search">
+  <div class="page">
+    <header class="page-head">
+      <h1>Search</h1>
+    </header>
+    <div class="search-box">
+      <label><span class="visually-hidden">Search articles</span><input id="q" type="search" placeholder="Try true crime, football or myth" autocomplete="off"></label>
+    </div>
+    <div class="page-body" id="results" data-text={JSON.stringify(text)}>
+      <StoryList items={items} />
+      <p class="soon search-empty" id="none" hidden>Nothing matches that yet. Try another word, or <a href="mailto:rabbitholeresearch02@gmail.com">suggest it as a question</a>.</p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var box = document.getElementById('q');
+      var wrap = document.getElementById('results');
+      var text = JSON.parse(wrap.getAttribute('data-text'));
+      var rows = wrap.querySelectorAll('.story');
+      var none = document.getElementById('none');
+      function run() {
+        var words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+        var shown = 0;
+        rows.forEach(function (row, i) {
+          var ok = words.every(function (w) { return text[i].indexOf(w) !== -1; });
+          row.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        none.hidden = shown !== 0;
+      }
+      box.addEventListener('input', run);
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) { box.value = q; run(); }
+    })();
+  </script>
+</Base>

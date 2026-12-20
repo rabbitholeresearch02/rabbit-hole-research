@@ -1,70 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
-import Plate from '../components/Plate.astro';
-import Ornament from '../components/Ornament.astro';
-import GalleryIcon from '../components/GalleryIcon.astro';
-import ExhibitList from '../components/ExhibitList.astro';
-import Rules from '../components/Rules.astro';
+import CardGrid from '../components/CardGrid.astro';
+import StoryList from '../components/StoryList.astro';
 import Newsletter from '../components/Newsletter.astro';
-import { galleries, galleryFor, href } from '../lib/galleries';
+import { galleryFor, href } from '../lib/galleries';
 import { allExhibits, slugOf } from '../lib/exhibits';
+import { coverFor } from '../lib/images';
+import { site } from '../site.config';
 
 const exhibits = await allExhibits();
-const featured = exhibits.find((e) => e.data.featured) ?? exhibits[0];
-const recent = exhibits.filter((e) => e !== featured).slice(0, 6);
-const fg = featured ? galleryFor(featured.data.gallery) : null;
+const featured = exhibits.find((e) => e.data.featured && e.data.status === 'published') ?? exhibits.find((e) => e.data.status === 'published') ?? exhibits[0];
+const published = exhibits.filter((e) => e !== featured && e.data.status === 'published');
+const coming = exhibits.filter((e) => e !== featured && e.data.status === 'in-research').slice(0, 6);
+const fg = galleryFor(featured.data.gallery);
+const fc = coverFor(slugOf(featured));
+const fdate = featured.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const link = href(`/exhibits/${slugOf(featured)}/`);
 ---
-<Base home>
-  {featured && fg && (
-    <section class="section">
-      <div class="frame"><div class="inner feature">
-        {featured.data.figure !== 'none' && (
-          <figure>
-            <Plate kind={featured.data.figure} />
-            {featured.data.figureCaption && <figcaption>{featured.data.figureCaption}</figcaption>}
-          </figure>
-        )}
-        <div class="text">
-          <div class="label red">Exhibit No. {featured.data.number} · {fg.name}</div>
-          <h2><a href={href(`/exhibits/${slugOf(featured)}/`)}>{featured.data.title}</a></h2>
-          <p>{featured.data.dek}</p>
-          <dl class="specs">
-            {featured.data.evidence && <><dt>Evidence</dt><dd>{featured.data.evidence}</dd></>}
-            {featured.data.readingTime && <><dt>Reading</dt><dd>{featured.data.readingTime}</dd></>}
-            <dt>Status</dt><dd>{featured.data.status === 'published' ? 'On display' : 'In research'}</dd>
-          </dl>
-          <a class="btn" href={href(`/exhibits/${slugOf(featured)}/`)}>Examine the exhibit →</a>
-        </div>
-      </div></div>
+<Base image={fc?.src}>
+  <section class="page lead">
+    {fc && (
+      <figure>
+        <a href={link} tabindex="-1" aria-hidden="true"><img class="cover" src={fc.src} alt={fc.alt} style={fc.focus ? `object-position:${fc.focus}` : undefined} /></a>
+        <figcaption class="credit">{fc.caption} <a href={fc.source} rel="noopener" target="_blank">{fc.credit}</a>.</figcaption>
+      </figure>
+    )}
+    <div class="lead-text">
+      <a class="topic-link" href={href(`/galleries/${fg.slug}/`)}>{fg.name}</a>
+      <h1><a href={link}>{featured.data.title}</a></h1>
+      <p class="dek">{featured.data.dek}</p>
+      <p class="meta byline">By {site.author}, {fdate}{featured.data.readingTime ? `. ${featured.data.readingTime} to read` : ''}</p>
+      <a class="read-more" href={link}>Read the article</a>
+    </div>
+  </section>
+
+  <p class="mission page">Questions about film, myth, history, ideas, industries and sport, followed as far as the evidence goes, with every source open to check.</p>
+
+  {published.length > 0 && (
+    <section class="page home-block">
+      <h2 class="section-title">More to read</h2>
+      <StoryList items={published} />
     </section>
   )}
 
-  <section class="section">
-    <div class="section-head">
-      <Ornament />
-      <h2>The Six Galleries</h2>
-      <p>Wander in anywhere. The corridors connect.</p>
-    </div>
-    <div class="galleries">
-      {galleries.map((g) => (
-        <a class="gallery-card" href={href(`/galleries/${g.slug}/`)}>
-          <span class="no">{g.topic}</span>
-          <GalleryIcon gallery={g} />
-          <span class="name">{g.name}</span>
-          <span class="line">{g.line}</span>
-        </a>
-      ))}
-    </div>
-  </section>
+  {coming.length > 0 && (
+    <section class="page home-block">
+      <h2 class="section-title">Coming next</h2>
+      <CardGrid items={coming} />
+    </section>
+  )}
 
-  <section class="section">
-    <div class="list-head">
-      <h2 class="h-display">Recent Acquisitions</h2>
-      <a href={href('/catalogue/')}>The full catalogue →</a>
-    </div>
-    <ExhibitList items={recent} />
-  </section>
-
-  <section class="section"><Rules /></section>
   <Newsletter />
 </Base>
