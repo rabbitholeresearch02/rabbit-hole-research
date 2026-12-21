@@ -12,7 +12,7 @@ export type Cover = {
 };
 
 export const covers: Record<string, Cover> = {
-    '008-why-we-cant-we-stop-watching-true-crime': {
+  '008-why-we-cant-we-stop-watching-true-crime': {
     src: '/images/008-true-crime.jpg',
     alt: 'An engraving of a vast crowd surging around a cart and a gallows, with spectators packed into a wooden stand.',
     caption: "The Idle 'Prentice Executed at Tyburn, William Hogarth, 1747. In the foreground, a woman sells copies of the condemned man's last dying speech.",
