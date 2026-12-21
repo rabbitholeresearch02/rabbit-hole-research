@@ -12,6 +12,14 @@ export type Cover = {
 };
 
 export const covers: Record<string, Cover> = {
+  '009-the-cobra-effect': {
+    src: '/images/009-cobra.jpg',
+    alt: 'A pen drawing of a cobra rearing up with its hood spread, facing a small mongoose across a clump of grass.',
+    caption: "Nag the cobra faces the mongoose Rikki-tikki-tavi. Illustration by W. H. Drake for Rudyard Kipling's The Jungle Book, 1894.",
+    credit: 'Internet Archive Book Images; no known copyright restrictions, via Wikimedia Commons',
+    source: 'https://commons.wikimedia.org/wiki/File:The_jungle_book_(1894)_(14781830711).jpg',
+    focus: 'center 45%',
+  },
   '008-why-we-cant-we-stop-watching-true-crime': {
     src: '/images/008-true-crime.jpg',
     alt: 'An engraving of a vast crowd surging around a cart and a gallows, with spectators packed into a wooden stand.',
