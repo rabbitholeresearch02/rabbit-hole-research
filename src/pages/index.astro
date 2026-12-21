@@ -10,7 +10,11 @@ import { site } from '../site.config';
 
 const variant = 'label';
 const exhibits = await allExhibits();
-const featured = exhibits.find((e) => e.data.featured && e.data.status === 'published') ?? exhibits.find((e) => e.data.status === 'published') ?? exhibits[0];
+// Lead story = the newest published article (latest date; if two share a date, the higher number wins).
+const newestFirst = exhibits
+  .filter((e) => e.data.status === 'published')
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || Number(b.data.number) - Number(a.data.number));
+const featured = newestFirst[0] ?? exhibits[0];
 const published = exhibits.filter((e) => e !== featured && e.data.status === 'published');
 const coming = exhibits.filter((e) => e !== featured && e.data.status === 'in-research').slice(0, 6);
 const fg = galleryFor(featured.data.gallery);
